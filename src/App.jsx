@@ -3,16 +3,14 @@ import {
   Menu,
   X,
   ArrowRight,
-  ArrowUpRight,
   Download,
   ExternalLink,
-  Award,
-  Cloud,
-  MapPin,
   Gamepad2,
   Lock,
   ShieldCheck,
   Server,
+  Mail,
+  CirclePlay,
 } from 'lucide-react';
 
 /* ─── Brand SVG icons ─── */
@@ -42,7 +40,14 @@ const NAV_LINKS = [
   { label: 'Tech Stack', href: '#tech' },
   { label: 'Projects', href: '#projects' },
   { label: 'Credentials', href: '#credentials' },
+  { label: 'Contact', href: '#contact' },
 ];
+
+const CONTACT = {
+  email: 'rafi.satriapradana@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/rafi-satria-pradana/',
+  github: 'https://github.com/Vinviri',
+};
 
 const EXPERIENCE = [
   {
@@ -74,7 +79,8 @@ const TECH = {
   Backend: ['Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'REST APIs'],
   Frontend: ['React', 'JavaScript', 'Vite', 'Tailwind CSS'],
   'AI & Data': ['Python', 'scikit-learn', 'Streamlit', 'Azure AI', 'Ollama'],
-  'Tools & Cloud': ['Docker', 'Git', 'Postman', 'Apache JMeter', 'AWS (RDS, S3)', 'Godot Engine'],
+  'Tools & Cloud': ['Docker', 'Git', 'Postman', 'Apache JMeter', 'AWS (RDS, S3)'],
+  'Game Dev': ['Godot Engine', 'GDScript'],
 };
 
 const FEATURED_PROJECTS = [
@@ -106,7 +112,7 @@ const FEATURED_PROJECTS = [
     ],
     tech: ['Node.js', 'PostgreSQL', 'Docker', 'Microservices', 'Apache JMeter'],
     role: 'Sole researcher & developer',
-    link: null,
+    link: 'https://github.com/Vinviri/monolith-vs-microservices-exam-api',
   },
   {
     title: 'NPC Pathfinding System using A* Algorithm in Godot',
@@ -129,9 +135,9 @@ const PROJECTS = [
   {
     title: 'Learnper',
     context: 'Capstone Project · Asah by Dicoding',
-    desc: 'AI-powered learning platform that helps users understand their learning workflow and interests. I led the backend in a 5-person team: Supabase database and endpoints, plus connecting the ML model to the React frontend.',
-    tech: ['React', 'Vite', 'Supabase', 'PostgreSQL', 'Machine Learning'],
-    image: './learnper.png',
+    desc: 'Backend Lead in a 5-person team. Designed the database schema and endpoints on Supabase (PostgreSQL) and connected the ML model to the React frontend.',
+    tech: ['React', 'Vite', 'Supabase', 'PostgreSQL'],
+    image: null,
     actionUrl: '#',
     actionType: 'private',
   },
@@ -140,7 +146,20 @@ const PROJECTS = [
     context: 'Personal Project',
     desc: 'Pipeline that turns long-form videos into YouTube Shorts: Whisper transcription, clip selection with a local LLM, 1080×1920 subtitled rendering with FFmpeg, and automated quality checks.',
     tech: ['Python', 'Whisper', 'FFmpeg', 'Ollama'],
-    image: null,
+    // Placeholder until the demo material is ready:
+    // media: { type: 'image', src: './mina-demo.gif', alt: 'Mina turning a long video into Shorts' },
+    // (type 'image' also works for GIFs; use type 'video' for an .mp4/.webm file in public/)
+    media: null,
+    mediaPlaceholder: 'Demo coming soon',
+    // demoVideoUrl: 'https://youtu.be/...',
+    demoVideoUrl: null,
+    // Fill in to show the case study on the card. Empty fields are hidden.
+    caseStudy: {
+      problem: '',
+      role: '',
+      solution: '',
+      result: '',
+    },
     actionUrl: '#',
     actionType: 'private',
   },
@@ -175,26 +194,47 @@ const PROJECTS = [
   },
 ];
 
+// Dicoding course certificates, newest first. Each ID was checked on dicoding.com/certificates/<id>.
+const DICODING_COURSES = [
+  ['Membangun Aplikasi Gen AI dengan Microsoft Azure', 'Jan 2026', '1RXYQ9J8KZVM'],
+  ['Belajar Penerapan Data Science dengan Microsoft Fabric', 'Jan 2026', 'QLZ965EMMZ5D'],
+  ['Belajar Fundamental Back-End dengan JavaScript', 'Jan 2026', '07Z6JYQ02XQR'],
+  ['Belajar Back-End Pemula dengan JavaScript', 'Oct 2025', 'QLZ96NEO7Z5D'],
+  ['Belajar Dasar Cloud dan Gen AI di AWS', 'Oct 2025', '4EXG37N7DZRL'],
+  ['Belajar Dasar AI', 'Oct 2025', 'JMZVV3W5RZN9'],
+  ['Belajar Pengembangan Web Intermediate', 'Oct 2025', 'EYX4KV8M5PDL'],
+  ['Belajar Fundamental Front-End Web Development', 'Sep 2025', '53XEKN9LVXRN'],
+  ['Belajar Membuat Front-End Web untuk Pemula', 'Aug 2025', '72ZDKO64VPYW'],
+  ['Belajar Dasar Pemrograman JavaScript', 'Aug 2025', '07Z6J522JXQR'],
+  ['Belajar Dasar Pemrograman Web', 'Aug 2025', 'JMZVV26GRZN9'],
+  ['Belajar Dasar Git dengan GitHub', 'Aug 2025', 'MEPJ2L30WP3V'],
+].map(([title, date, id]) => ({
+  title,
+  sub: 'Dicoding Indonesia',
+  date,
+  verifyUrl: `https://www.dicoding.com/certificates/${id}`,
+}));
+
+// verifyUrl: link to the official certificate page. The Verify button only shows when it is filled in.
 const CREDENTIALS = [
   {
     title: 'Junior Web Programmer',
     sub: 'LSP Universitas Gunadarma · SKKNI competency certification',
     date: 'Jul 2026',
-  },
-  {
-    title: 'Dicoding Indonesia · 10 courses',
-    sub: 'Back-End with JavaScript, Gen AI Apps with Microsoft Azure, Cloud & Gen AI on AWS, and more',
-    date: '2025 – 2026',
+    verifyUrl: null,
   },
   {
     title: 'Asah by Dicoding Graduate',
     sub: 'Front-End & Back-End Web Development with AI',
     date: 'Dec 2025',
+    verifyUrl: null,
   },
+  ...DICODING_COURSES,
   {
     title: 'ACA Cloud Computing',
     sub: 'Alibaba Cloud / Digital Talent Scholarship',
     date: 'Dec 2024',
+    verifyUrl: null,
   },
 ];
 
@@ -314,7 +354,7 @@ function Navbar() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-200 bg-bg/95 backdrop-blur-md border-b border-border ${
-          mobileOpen ? 'max-h-64' : 'max-h-0 border-b-0'
+          mobileOpen ? 'max-h-96' : 'max-h-0 border-b-0'
         }`}
       >
         <div className="px-6 py-3 flex flex-col gap-0.5">
@@ -379,9 +419,9 @@ function Hero() {
           </h1>
 
           <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-lg mb-10">
-            Informatics graduate &amp; IT Engineer Intern at BSSN,{' '}<br className="hidden sm:block" />
-            growing into cybersecurity on top of{' '}<br className="hidden sm:block" />
-            a backend and web development foundation.
+            Backend developer and cybersecurity intern at BSSN.{' '}<br className="hidden sm:block" />
+            I build reliable APIs with Node.js and PostgreSQL,{' '}<br className="hidden sm:block" />
+            and I'm learning how to defend them.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -392,15 +432,27 @@ function Hero() {
               View Projects
               <ArrowRight size={14} />
             </a>
-            <a
-              href="https://drive.google.com/drive/folders/12ZS0852TIwwcb3lCy-giA_oMTHexzrfE?usp=sharing"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
-            >
-              <Download size={14} />
-              Resume
-            </a>
+            <div className="inline-flex">
+              <a
+                href="./CV_Rafi_Satria_Pradana_EN.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-l-lg hover:border-border-hover hover:text-text transition-colors"
+              >
+                <Download size={14} />
+                Resume (EN)
+              </a>
+              <a
+                href="./CV_Rafi_Satria_Pradana_ID.pdf"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Resume in Indonesian"
+                title="Resume in Indonesian"
+                className="inline-flex items-center px-3.5 py-2.5 border border-l-0 border-border text-text-muted text-sm font-medium rounded-r-lg hover:border-border-hover hover:text-text transition-colors"
+              >
+                ID
+              </a>
+            </div>
           </div>
         </div>
 
@@ -494,7 +546,7 @@ function TechStack() {
         <SectionLabel>Skills</SectionLabel>
         <h2 className="text-xl font-semibold text-text mb-10">Tech Stack</h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10">
           {Object.entries(TECH).map(([category, items]) => (
             <div key={category}>
               <h3 className="text-sm font-medium text-text mb-3">{category}</h3>
@@ -566,23 +618,53 @@ function FeaturedProject({ project }) {
   );
 }
 
+const CASE_STUDY_LABELS = [
+  ['problem', 'Problem'],
+  ['role', 'My Role'],
+  ['solution', 'Solution'],
+  ['result', 'Result'],
+];
+
+function ProjectMedia({ project }) {
+  const media = project.media || (project.image ? { type: 'image', src: project.image, alt: project.title } : null);
+
+  if (!media) {
+    return (
+      <div className="w-full aspect-video bg-bg border-b border-border flex items-center justify-center dot-grid">
+        <span className="text-sm text-text-muted">{project.mediaPlaceholder || 'No preview'}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full aspect-video overflow-hidden border-b border-border">
+      {media.type === 'video' ? (
+        <video
+          src={media.src}
+          aria-label={media.alt || project.title}
+          className="w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+      ) : (
+        <img
+          src={media.src}
+          alt={media.alt || project.title}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({ project }) {
+  const caseStudy = CASE_STUDY_LABELS.filter(([key]) => project.caseStudy?.[key]);
+
   return (
     <div className="group border border-border rounded-lg overflow-hidden bg-surface hover:border-border-hover transition-colors flex flex-col">
-      {/* Image */}
-      {project.image ? (
-        <div className="w-full aspect-video overflow-hidden border-b border-border">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </div>
-      ) : (
-        <div className="w-full aspect-video bg-bg border-b border-border flex items-center justify-center dot-grid">
-          <span className="text-sm text-text-muted">No preview</span>
-        </div>
-      )}
+      <ProjectMedia project={project} />
 
       {/* Content */}
       <div className="p-5 flex flex-col flex-grow">
@@ -597,13 +679,24 @@ function ProjectCard({ project }) {
 
         <p className="text-sm text-text-secondary leading-relaxed mb-4 flex-grow">{project.desc}</p>
 
+        {caseStudy.length > 0 && (
+          <dl className="mb-4 space-y-2">
+            {caseStudy.map(([key, label]) => (
+              <div key={key}>
+                <dt className="text-xs font-medium uppercase tracking-wide text-text-muted">{label}</dt>
+                <dd className="text-sm text-text-secondary leading-relaxed">{project.caseStudy[key]}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         <div className="flex flex-wrap gap-1.5 mb-5">
           {project.tech.map((t) => (
             <Badge key={t}>{t}</Badge>
           ))}
         </div>
 
-        <div className="mt-auto">
+        <div className="mt-auto flex flex-wrap items-start gap-2">
           {project.actionType === 'demo' ? (
             <a
               href={project.actionUrl}
@@ -632,8 +725,19 @@ function ProjectCard({ project }) {
               <Github size={14} />
             </a>
           )}
+          {project.demoVideoUrl && (
+            <a
+              href={project.demoVideoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
+            >
+              Watch Demo
+              <CirclePlay size={14} />
+            </a>
+          )}
           {project.actionNote && (
-            <p className="text-[11px] text-text-muted mt-2">
+            <p className="basis-full text-[11px] text-text-muted">
               {project.actionNote}
             </p>
           )}
@@ -680,9 +784,71 @@ function Credentials() {
                 <h3 className="text-sm font-medium text-text">{c.title}</h3>
                 <p className="text-sm text-text-muted">{c.sub}</p>
               </div>
-              <span className="text-xs text-text-muted whitespace-nowrap">{c.date}</span>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-xs text-text-muted whitespace-nowrap">{c.date}</span>
+                {c.verifyUrl && (
+                  <a
+                    href={c.verifyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-border text-text-secondary text-xs font-medium rounded-md hover:border-border-hover hover:text-text transition-colors"
+                  >
+                    Verify
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+              </div>
             </div>
           ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ─── Contact ─── */
+
+function Contact() {
+  return (
+    <Section id="contact" className="py-20 px-6">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+        <div>
+          <SectionLabel>Contact</SectionLabel>
+          <h2 className="text-lg font-semibold text-text">Let's talk</h2>
+        </div>
+
+        <div className="max-w-xl">
+          <p className="text-text-secondary leading-relaxed mb-6">
+            I'm open to roles in backend development, cybersecurity and SOC analysis, and QA
+            engineering. The fastest way to reach me is by email.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-text text-bg text-sm font-medium rounded-lg hover:bg-text/85 transition-colors"
+            >
+              <Mail size={14} />
+              {CONTACT.email}
+            </a>
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
+            >
+              <Linkedin size={14} />
+              LinkedIn
+            </a>
+            <a
+              href={CONTACT.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
+            >
+              <Github size={14} />
+              GitHub
+            </a>
+          </div>
         </div>
       </div>
     </Section>
@@ -736,6 +902,7 @@ export default function App() {
         <TechStack />
         <Projects />
         <Credentials />
+        <Contact />
       </main>
       <Footer />
     </div>

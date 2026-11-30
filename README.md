@@ -1,16 +1,48 @@
-# React + Vite
+# Rafi Satria Pradana | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio website of Rafi Satria Pradana, an Informatics graduate working on backend development and cybersecurity.
 
-Currently, two official plugins are available:
+**Live site:** [vinviri.github.io/portofolio-rafi](https://vinviri.github.io/portofolio-rafi/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's on the site
 
-## React Compiler
+- **About** and **Experience**: background, IT Engineer internship at BSSN, and the Asah by Dicoding program
+- **Tech Stack**: skills grouped by area (security, backend, frontend, AI and data, tools, game development)
+- **Projects**: featured projects (PhishGuard, the monolith vs microservices thesis, A* pathfinding in Godot) and smaller project cards
+- **Credentials**: certifications, with a Verify link where one is available
+- **Contact**: email, LinkedIn, and GitHub
+- **Resume**: downloadable CV in English and Indonesian
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- [React 19](https://react.dev/) with [Vite](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Lucide](https://lucide.dev/) icons
+- Deployed to GitHub Pages with GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run locally
+
+Requires Node.js 20 or newer (the deploy workflow uses Node 20).
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite (the site is served under `/portofolio-rafi/` because of the `base` setting in `vite.config.js`).
+
+Other scripts:
+
+```bash
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+npm run lint      # run Oxlint
+```
+
+## Editing content
+
+All page content lives in data arrays at the top of [`src/App.jsx`](src/App.jsx): `EXPERIENCE`, `TECH`, `FEATURED_PROJECTS`, `PROJECTS`, `CREDENTIALS`, and `CONTACT`. Images, CV files, and the link preview image (`og-image.png`) are in [`public/`](public/).
+
+## Deployment
+
+Every push to `main` triggers the GitHub Actions workflow, which builds the site and publishes `dist/` to GitHub Pages.
