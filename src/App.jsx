@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Lock,
   ShieldCheck,
+  Radar,
   Server,
   Mail,
   CirclePlay,
@@ -75,15 +76,35 @@ const EXPERIENCE = [
 ];
 
 const TECH = {
-  Security: ['Incident response basics', 'Blue/Red Team concepts', 'Phishing detection', 'Server setup'],
+  Security: ['Log analysis', 'Detection rules (MITRE ATT&CK)', 'Incident response basics', 'Blue/Red Team concepts', 'Phishing detection', 'Server setup'],
   Backend: ['Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'REST APIs'],
-  Frontend: ['React', 'JavaScript', 'Vite', 'Tailwind CSS'],
+  Frontend: ['React', 'JavaScript', 'TypeScript', 'Vite', 'Tailwind CSS'],
   'AI & Data': ['Python', 'scikit-learn', 'Streamlit', 'Azure AI', 'Ollama'],
-  'Tools & Cloud': ['Docker', 'Git', 'Postman', 'Apache JMeter', 'AWS (RDS, S3)'],
+  'Tools & Cloud': ['Docker', 'Git', 'GitHub Actions', 'Postman', 'Apache JMeter', 'AWS (RDS, S3)'],
   'Game Dev': ['Godot Engine', 'GDScript'],
 };
 
 const FEATURED_PROJECTS = [
+  {
+    title: 'ThreatLens: SOC Detection & Investigation Platform',
+    label: 'Cybersecurity Project · Blue Team',
+    icon: Radar,
+    desc: 'A mini SIEM that turns raw web and SSH logs into explainable alerts, scores every attacker IP, and recognises when several IPs act as one team. A static dashboard replays the attack step by step and exports an incident report.',
+    // Optional screenshot and live demo; only featured projects that set them show them.
+    image: './threatlens.png',
+    imageAlt: 'ThreatLens dashboard: actors ranked by risk, a three-IP campaign graph and the detection timeline',
+    details: [
+      'Strict parsers for Nginx and SSH auth logs; four YAML detection rules mapped to MITRE ATT&CK (reconnaissance, brute force, SQL injection, offensive tools)',
+      'Explainable risk score per IP, and campaign correlation from shared target, timing, kill-chain handoff and identical payloads',
+      'Every alert traces back to the raw log line, its SHA-256 hash and the exact rule that fired',
+      'Dashboard with chronological attack replay, an investigation drawer and Markdown incident report export',
+      'About 500 automated tests and GitHub Actions CI deploying to GitHub Pages; synthetic data only, limitations documented',
+    ],
+    tech: ['Python', 'React', 'TypeScript', 'MITRE ATT&CK', 'GitHub Actions'],
+    role: 'Personal project',
+    link: 'https://github.com/Vinviri/ThreatLens',
+    demo: 'https://vinviri.github.io/ThreatLens/',
+  },
   {
     title: 'PhishGuard: Hybrid Phishing URL Detector',
     label: 'Cybersecurity Project',
@@ -487,8 +508,9 @@ function About() {
             Before security, most of my time went into backend development with Node.js, PostgreSQL,
             and Docker. My thesis compared monolithic and microservices architectures for an online
             exam REST API, and in the Asah by Dicoding program I led the backend of our capstone
-            project, Learnper. PhishGuard, a phishing URL detector built with Python and machine
-            learning, is where I bring both sides together.
+            project, Learnper. ThreatLens, a SOC detection and investigation platform, and
+            PhishGuard, a phishing URL detector built with Python and machine learning, are where I
+            bring both sides together.
           </p>
           <p>
             Outside of work, I make video content on YouTube (Rafi Satria and Kolom Main) and built
@@ -585,6 +607,17 @@ function FeaturedProject({ project }) {
         {p.desc}
       </p>
 
+      {p.image && (
+        <a
+          href={p.demo || p.link}
+          target="_blank"
+          rel="noreferrer"
+          className="block mb-6 overflow-hidden rounded-md border border-border hover:border-border-hover transition-colors"
+        >
+          <img src={p.image} alt={p.imageAlt || p.title} loading="lazy" className="w-full h-auto" />
+        </a>
+      )}
+
       <ul className="mb-6 space-y-1.5">
         {p.details.map((d) => (
           <li key={d} className="text-sm text-text-secondary flex items-start gap-2">
@@ -602,17 +635,30 @@ function FeaturedProject({ project }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-text-muted">{p.role}</p>
-        {p.link && (
-          <a
-            href={p.link}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
-          >
-            View GitHub
-            <Github size={14} />
-          </a>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {p.demo && (
+            <a
+              href={p.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-surface text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors"
+            >
+              Live Demo
+              <ExternalLink size={14} />
+            </a>
+          )}
+          {p.link && (
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text transition-colors"
+            >
+              View GitHub
+              <Github size={14} />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
