@@ -8,7 +8,7 @@ Personal portfolio website of Rafi Satria Pradana, an Informatics graduate worki
 
 - **About** and **Experience**: background, IT Engineer internship at BSSN, and the Asah by Dicoding program
 - **Tech Stack**: skills grouped by area (security, backend, frontend, AI and data, tools, game development)
-- **Projects**: featured projects (PhishGuard, the monolith vs microservices thesis, A* pathfinding in Godot) and smaller project cards
+- **Projects**: featured projects (ThreatLens with a live demo, PhishGuard, the monolith vs microservices thesis, A* pathfinding in Godot) and smaller project cards
 - **Credentials**: certifications, with a Verify link where one is available
 - **Contact**: email, LinkedIn, and GitHub
 - **Resume**: downloadable CV in English and Indonesian
