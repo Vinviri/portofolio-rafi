@@ -11,7 +11,7 @@ test('writes the file from the data branch and returns true', () => {
   };
   const ok = pullYoutubeData({ out: 'x.json', run, write: (p, t) => { written = [p, t]; }, log: () => {} });
   assert.equal(ok, true);
-  assert.deepEqual(calls, ['git fetch --depth 1 origin youtube-data', 'git show FETCH_HEAD:youtube.json']);
+  assert.deepEqual(calls, ['git fetch origin youtube-data', 'git show FETCH_HEAD:youtube.json']);
   assert.deepEqual(written, ['x.json', '{"videos":[]}']);
 });
 

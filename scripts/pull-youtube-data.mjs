@@ -22,7 +22,8 @@ function reasonOf(err) {
 
 export function pullYoutubeData({ out, run = defaultRun, write = defaultWrite, log = console.warn }) {
   try {
-    run('git', ['fetch', '--depth', '1', 'origin', 'youtube-data']);
+    // No --depth: the branch is always one commit, and --depth would make a full local clone shallow.
+    run('git', ['fetch', 'origin', 'youtube-data']);
     const text = run('git', ['show', 'FETCH_HEAD:youtube.json']);
     JSON.parse(text);
     write(out, text);
