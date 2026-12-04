@@ -536,8 +536,8 @@ function About() {
             bring both sides together.
           </p>
           <p>
-            Outside of work, I make video content on YouTube (Rafi Satria and Kolom Main) and built
-            Mina, a small AI pipeline that turns my long videos into Shorts.
+            Outside of work, I make videos for my YouTube channel, Rafi Satria, and built Mina, a
+            small AI pipeline that turns my long videos into Shorts.
           </p>
         </div>
       </div>
