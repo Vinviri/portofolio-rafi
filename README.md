@@ -12,6 +12,7 @@ Personal portfolio website of Rafi Satria Pradana, an Informatics graduate worki
 - **Credentials**: certifications, with a Verify link where one is available
 - **Contact**: email, LinkedIn, and GitHub
 - **Resume**: downloadable CV in English and Indonesian
+- **Side B**: a small pill in the navbar that opens a panel with the latest videos from the Rafi Satria YouTube channel
 
 ## Tech stack
 
@@ -37,6 +38,8 @@ Other scripts:
 npm run build     # production build into dist/
 npm run preview   # serve the production build locally
 npm run lint      # run Oxlint
+npm test          # run the unit tests (Node's built-in test runner)
+npm run youtube:pull  # copy the Side B data from the youtube-data branch
 ```
 
 ## Editing content
@@ -46,3 +49,11 @@ All page content lives in data arrays at the top of [`src/App.jsx`](src/App.jsx)
 ## Deployment
 
 Every push to `main` triggers the GitHub Actions workflow, which builds the site and publishes `dist/` to GitHub Pages.
+
+## Side B data
+
+The Side B panel shows the channel name, subscriber count and three newest long-form videos.
+
+- [`.github/workflows/youtube-data.yml`](.github/workflows/youtube-data.yml) runs [`scripts/fetch-youtube.mjs`](scripts/fetch-youtube.mjs) once a day (07:00 WIB, or by hand from the Actions tab), stores the result as `youtube.json` on the `youtube-data` branch, and redeploys the site.
+- It needs the repository secret `YOUTUBE_API_KEY`: a Google Cloud API key restricted to the YouTube Data API v3. The key is only used inside GitHub Actions.
+- Each deploy copies that file into `src/data/youtube.json` (git-ignored) before building. Without it, the site still builds and the Side B pill is simply hidden. Run `npm run youtube:pull` to get the same file for local development.
