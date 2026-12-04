@@ -13,6 +13,7 @@ import {
   Mail,
   CirclePlay,
 } from 'lucide-react';
+import SideB from './sideB/SideB.jsx';
 
 /* ─── Brand SVG icons ─── */
 
@@ -385,6 +386,7 @@ function Navbar() {
           >
             <Linkedin size={16} />
           </a>
+          <SideB />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 text-text-secondary hover:text-text transition-colors"
