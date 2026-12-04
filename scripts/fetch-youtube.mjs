@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // The Rafi Satria channel. Public information, so it lives in the code.
-export const CHANNEL_ID = '';
+export const CHANNEL_ID = 'UC_I4veGhUaEvTTBBH3HCWBA';
 
 const API = 'https://www.googleapis.com/youtube/v3/';
 const VIDEO_COUNT = 3;
