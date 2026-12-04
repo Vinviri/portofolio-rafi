@@ -275,7 +275,9 @@ const CREDENTIALS = [
 
 /* ─── Utilities ─── */
 
-function useReveal(threshold = 0.15) {
+// Reveal once the section's top is 15% above the bottom of the viewport. A ratio threshold
+// would never fire for a section taller than the viewport allows (Projects on a phone).
+function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -283,12 +285,17 @@ function useReveal(threshold = 0.15) {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [threshold]);
+  }, []);
 
   return [ref, visible];
 }
