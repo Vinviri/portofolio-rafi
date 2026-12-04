@@ -110,6 +110,8 @@ const FEATURED_PROJECTS = [
     label: 'Cybersecurity Project',
     icon: ShieldCheck,
     desc: 'A locally run phishing URL checker that combines a rule engine with a Random Forest model and explains every result in plain language through a Streamlit app.',
+    image: './phishguard.png',
+    imageAlt: 'PhishGuard result for a reserved example URL: high risk indicators, the four rules behind it and the model score',
     details: [
       'Rules for IP-address hosts, homograph characters, brand names in subdomains, and hidden redirects',
       'Trained on the PhiUSIIL dataset with a domain-grouped split; evaluated on 47,074 test URLs and live phishing URLs from OpenPhish',
