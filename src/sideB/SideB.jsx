@@ -112,7 +112,13 @@ function SideBPanel({ data, open, onClose, closeRef }) {
 
         <div className="flex-1 overflow-y-auto px-6 pb-6">
           <div className="flex items-center gap-3 p-3 border border-border rounded-lg mb-6">
-            <img src={channel.avatar} alt="" className="w-10 h-10 rounded-full object-cover bg-bg shrink-0" />
+            {/* yt3.ggpht.com refuses avatar requests that carry a referrer from another site. */}
+            <img
+              src={channel.avatar}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 rounded-full object-cover bg-bg shrink-0"
+            />
             <div className="min-w-0">
               <p className="text-sm font-semibold text-text truncate">{channel.title}</p>
               {subscribers && <p className="text-xs text-text-muted">{subscribers}</p>}
@@ -133,6 +139,7 @@ function SideBPanel({ data, open, onClose, closeRef }) {
                     src={v.thumbnail}
                     alt=""
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                     className="w-[132px] shrink-0 aspect-video rounded-md object-cover bg-bg border border-border"
                   />
                   <div className="min-w-0">
