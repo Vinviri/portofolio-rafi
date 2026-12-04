@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "node --test src/sideB/format.test.js",
+    "test": "node --test src/sideB/format.test.js scripts/fetch-youtube.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
