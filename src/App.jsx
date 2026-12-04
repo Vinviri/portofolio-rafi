@@ -77,7 +77,7 @@ const EXPERIENCE = [
 
 const TECH = {
   Security: ['Log analysis', 'Detection rules (MITRE ATT&CK)', 'Incident response basics', 'Blue/Red Team concepts', 'Phishing detection', 'Server setup'],
-  Backend: ['Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'REST APIs'],
+  Backend: ['Node.js', 'Express.js', 'FastAPI', 'PostgreSQL', 'Supabase', 'REST APIs'],
   Frontend: ['React', 'JavaScript', 'TypeScript', 'Vite', 'Tailwind CSS'],
   'AI & Data': ['Python', 'scikit-learn', 'Streamlit', 'Azure AI', 'Ollama'],
   'Tools & Cloud': ['Docker', 'Git', 'GitHub Actions', 'Postman', 'Apache JMeter', 'AWS (RDS, S3)'],
@@ -185,6 +185,20 @@ const PROJECTS = [
     actionType: 'private',
   },
   {
+    title: 'YouTube Analytics Dashboard',
+    context: 'Personal Project · Full-stack',
+    desc: 'Dashboard for my YouTube channel: FastAPI syncs the YouTube Data, Analytics and Reporting APIs over Google OAuth, and React compares videos at the same age by thumbnail CTR, watch time and retention.',
+    tech: ['FastAPI', 'React', 'TypeScript', 'YouTube APIs'],
+    media: {
+      type: 'image',
+      src: './ytdashboard.png',
+      alt: 'YouTube analytics dashboard with sample data: channel totals, Episode 1 vs Prologue at the same age, and daily views',
+    },
+    actionUrl: '#',
+    actionType: 'private',
+    actionNote: '(Screenshot shows sample data)',
+  },
+  {
     title: 'CityCare App',
     context: null,
     desc: 'A public facility damage reporting application featuring interactive maps to streamline communication between citizens and city government.',
@@ -261,7 +275,9 @@ const CREDENTIALS = [
 
 /* ─── Utilities ─── */
 
-function useReveal(threshold = 0.15) {
+// Reveal once the section's top is 15% above the bottom of the viewport. A ratio threshold
+// would never fire for a section taller than the viewport allows (Projects on a phone).
+function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -269,12 +285,17 @@ function useReveal(threshold = 0.15) {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [threshold]);
+  }, []);
 
   return [ref, visible];
 }
