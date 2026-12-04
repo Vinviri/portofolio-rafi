@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Side B data, pulled from the youtube-data branch at build time
+src/data/youtube.json

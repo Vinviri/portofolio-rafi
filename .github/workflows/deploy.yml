@@ -30,6 +30,10 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm install
+      - name: Test
+        run: npm test
+      - name: Get Side B data
+        run: node scripts/pull-youtube-data.mjs
       - name: Build
         run: npm run build
       - name: Setup Pages

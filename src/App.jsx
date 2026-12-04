@@ -13,6 +13,7 @@ import {
   Mail,
   CirclePlay,
 } from 'lucide-react';
+import SideB from './sideB/SideB.jsx';
 
 /* ─── Brand SVG icons ─── */
 
@@ -385,6 +386,7 @@ function Navbar() {
           >
             <Linkedin size={16} />
           </a>
+          <SideB />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 text-text-secondary hover:text-text transition-colors"
@@ -536,8 +538,8 @@ function About() {
             bring both sides together.
           </p>
           <p>
-            Outside of work, I make video content on YouTube (Rafi Satria and Kolom Main) and built
-            Mina, a small AI pipeline that turns my long videos into Shorts.
+            Outside of work, I make videos for my YouTube channel, Rafi Satria, and built Mina, a
+            small AI pipeline that turns my long videos into Shorts.
           </p>
         </div>
       </div>
