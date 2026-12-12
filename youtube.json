@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-12T12:48:06.108Z",
+  "channel": {
+    "title": "Rafi Satria",
+    "url": "https://www.youtube.com/@rafisatria1",
+    "avatar": "https://yt3.ggpht.com/DLNAw8kHBOyhWhi8m0z85Z7zRJGBw4m3ESVrjURzORC6WDZ8yyHYfYki1IaRmb18FO0At9Sq=s88-c-k-c0x00ffffff-no-rj",
+    "subscriberCount": 21
+  },
+  "videos": [
+    {
+      "id": "DgReJdJdjRI",
+      "title": "Reunion Mengincar Sang Doktor | Arknights Episode 3",
+      "publishedAt": "2026-12-07T07:49:32Z",
+      "thumbnail": "https://i.ytimg.com/vi/DgReJdJdjRI/mqdefault.jpg"
+    },
+    {
+      "id": "AsIpLzmphJQ",
+      "title": "Lungmen Adalah Chernobog Berikutnya | Arknights Episode 2",
+      "publishedAt": "2026-11-29T23:27:38Z",
+      "thumbnail": "https://i.ytimg.com/vi/AsIpLzmphJQ/mqdefault.jpg"
+    },
+    {
+      "id": "C1w25eiUP7Y",
+      "title": "Pemimpin Reunion Akhirnya Muncul | Arknights Episode 1",
+      "publishedAt": "2026-11-24T04:01:56Z",
+      "thumbnail": "https://i.ytimg.com/vi/C1w25eiUP7Y/mqdefault.jpg"
+    }
+  ]
+}
