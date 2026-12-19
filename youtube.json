@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-19T02:56:15.928Z",
+  "channel": {
+    "title": "Rafi Satria",
+    "url": "https://www.youtube.com/@rafisatria1",
+    "avatar": "https://yt3.ggpht.com/DLNAw8kHBOyhWhi8m0z85Z7zRJGBw4m3ESVrjURzORC6WDZ8yyHYfYki1IaRmb18FO0At9Sq=s88-c-k-c0x00ffffff-no-rj",
+    "subscriberCount": 22
+  },
+  "videos": [
+    {
+      "id": "CV70_-BuNF0",
+      "title": "Teror Demi Menyelamatkan Nyawa | Arknights Episode 4",
+      "publishedAt": "2026-12-13T01:00:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/CV70_-BuNF0/mqdefault.jpg"
+    },
+    {
+      "id": "DgReJdJdjRI",
+      "title": "Reunion Mengincar Sang Doktor | Arknights Episode 3",
+      "publishedAt": "2026-12-07T07:49:32Z",
+      "thumbnail": "https://i.ytimg.com/vi/DgReJdJdjRI/mqdefault.jpg"
+    },
+    {
+      "id": "AsIpLzmphJQ",
+      "title": "Lungmen Adalah Chernobog Berikutnya | Arknights Episode 2",
+      "publishedAt": "2026-11-29T23:27:38Z",
+      "thumbnail": "https://i.ytimg.com/vi/AsIpLzmphJQ/mqdefault.jpg"
+    }
+  ]
+}
